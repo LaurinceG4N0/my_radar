@@ -11,6 +11,8 @@ int my_strlen(const char *str)
 {
     int len = 0;
 
+    if (!str)
+        return (0);
     for (; str[len]; ++len);
     return len;
 }
@@ -27,4 +29,18 @@ int my_strcmp(const char *first, const char *second)
         idx++;
     }
     return (0);
+}
+
+char *my_strdup(const char *str)
+{
+    int idx = 0;
+    char *dup = NULL;
+
+    if (!str)
+        return NULL;
+    dup = malloc(sizeof(char) * (my_strlen(str) + 1));
+    for (; str[idx]; ++idx)
+        dup[idx] = str[idx];
+    dup[idx] = '\0';
+    return dup;
 }
