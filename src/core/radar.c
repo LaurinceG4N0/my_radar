@@ -14,6 +14,7 @@ radar_t *create_radar(const char *script_name)
     if (!radar)
         return NULL;
     radar->window = create_window("MY_RADAR", WIN_W, WIN_H);
+    my_printf("%s", script_name);
     radar->sim = create_simulation(script_name);
     if (!radar->window || !radar->sim) {
         destroy_radar(radar);
@@ -24,6 +25,8 @@ radar_t *create_radar(const char *script_name)
 
 void destroy_radar(radar_t *radar)
 {
+    if (!radar)
+        return;
     if (radar->window)
         sfRenderWindow_close(radar->window);
     if (radar->sim)
