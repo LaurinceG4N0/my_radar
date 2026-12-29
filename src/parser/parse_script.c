@@ -9,7 +9,12 @@
 
 int parse_script(simulation_t *sim, char **script)
 {
+    
+    if (!sim || !script)
+        return (84);
     (void)sim;
-    (void)script;
+    for (int i = 0; script[i]; ++i) {
+        
+    }
     return (0);
 }

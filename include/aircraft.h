@@ -13,7 +13,7 @@ typedef enum {
     FLYING,
     ARRIVED,
     DESTROYED
-} aircraft_state_t
+} aircraft_state_t;
 
 typedef struct aircraft_s {
     aircraft_state_t state;
@@ -23,5 +23,30 @@ typedef struct aircraft_s {
     float speed;
     float delay;
 } aircraft_t;
+
+typedef struct aircraft_node_s {
+    aircraft_t *curr;
+    struct aircraft_node_s *prev;
+    struct aircraft_node_s *next;
+} aircraft_node_t;
+
+typedef struct aircraft_list_s {
+    aircraft_node_t *head;
+    aircraft_node_t *tail;
+    size_t count;
+} aircraft_list_t;
+
+/* AIRCRAFT_T'S FUNCTIONS */
+void destroy_aircraft(aircraft_t *aircraft);
+
+/* AIRCRAFT_NODE_T'S FUNCTIONS */
+aircraft_node_t *create_aircraft_node(aircraft_t *aircraft);
+void destroy_aircraft_node(aircraft_node_t *node);
+
+/* AIRCRAFT_LIST_T'S FUNCTIONS */
+aircraft_list_t *create_aircraft_list(char **script);
+void aircraft_list_push_back(aircraft_list_t *list, aircraft_t *aircraft);
+void aircraft_list_remove(aircraft_list_t *list, aircraft_node_t *node);
+void destroy_aircraft_list(aircraft_list_t *list);
 
 #endif

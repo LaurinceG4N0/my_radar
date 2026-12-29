@@ -10,7 +10,8 @@ NAME = my_radar
 CC = clang
 
 SRCS = ./src/main.c \
-	./src/**/*.c
+	./src/**/*.c \
+	./src/**/**/*.c
 
 LIBS_CSFML = -lcsfml-audio -lcsfml-graphics -lcsfml-system -lcsfml-window
 
