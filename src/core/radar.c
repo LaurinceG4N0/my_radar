@@ -7,15 +7,14 @@
 
 #include "my_radar.h"
 
-radar_t *create_radar(const char *script_name)
+radar_t *create_radar(script_data_t **script)
 {
     radar_t *radar = malloc(sizeof(radar_t));
 
     if (!radar)
         return NULL;
     radar->window = create_window("MY_RADAR", WIN_W, WIN_H);
-    my_printf("%s", script_name);
-    radar->sim = create_simulation(script_name);
+    radar->sim = create_simulation(script);
     if (!radar->window || !radar->sim) {
         destroy_radar(radar);
         return NULL;

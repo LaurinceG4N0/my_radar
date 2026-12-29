@@ -19,7 +19,7 @@ tower_list_t *init_tower_list(void)
     return list;
 }
 
-tower_list_t *create_tower_list(char **script)
+tower_list_t *create_tower_list(script_data_t **script)
 {
     tower_list_t *list = init_tower_list();
 

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** my_radar
 ** File description:
-** Parser's header
+** Header's parser
 */
 
 #ifndef PARSER_H

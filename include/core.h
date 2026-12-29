@@ -12,13 +12,15 @@ typedef struct aircraft_list_s aircraft_list_t;
 
 typedef struct tower_list_s tower_list_t;
 
+typedef struct script_data_s script_data_t;
+
 typedef struct simulation_s {
-    aircraft_list_t **aircraft_list;
-    tower_list_t **tower_list;
+    aircraft_list_t *aircraft_list;
+    tower_list_t *tower_list;
     int running;
 } simulation_t;
 
-simulation_t *create_simulation(const char *script_name);
+simulation_t *create_simulation(script_data_t **script);
 void destroy_simulation(simulation_t *sim);
 
 #endif

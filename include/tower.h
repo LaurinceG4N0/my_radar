@@ -25,6 +25,8 @@ typedef struct tower_list_s {
     size_t count;
 } tower_list_t;
 
+typedef struct script_data_s script_data_t;
+
 /* TOWER_T'S FUNCTIONS */
 void destroy_tower(tower_t *tower);
 
@@ -33,7 +35,7 @@ tower_node_t *create_tower_node(tower_t *tower);
 void destroy_tower_node(tower_node_t *node);
 
 /* TOWER_LIST_T'S FUNCTIONS */
-tower_list_t *create_tower_list(char **script);
+tower_list_t *create_tower_list(script_data_t **script);
 void tower_list_push_back(tower_list_t *list, tower_t *tower);
 void tower_list_remove(tower_list_t *list, tower_node_t *node);
 void destroy_tower_list(tower_list_t *list);

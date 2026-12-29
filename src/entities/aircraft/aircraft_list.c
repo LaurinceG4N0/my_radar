@@ -19,10 +19,12 @@ aircraft_list_t *init_aircraft_list(void)
     return list;
 }
 
-aircraft_list_t *create_aircraft_list(char **script)
+aircraft_list_t *create_aircraft_list(script_data_t **script)
 {
     aircraft_list_t *list = init_aircraft_list();
 
+    if (!list)
+        return NULL;
     (void)script;
     return list;
 }

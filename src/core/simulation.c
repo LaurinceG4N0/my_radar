@@ -7,22 +7,27 @@
 
 #include "my_radar.h"
 
-simulation_t *create_simulation(const char *script_name)
+simulation_t *create_simulation(script_data_t **script)
 {
-    char **script = NULL;
     simulation_t *sim = malloc(sizeof(simulation_t));
 
     if (!sim)
         return NULL;
-    sim->aircraft_list = NULL;
-    sim->tower_list = NULL;
     sim->running = 0;
-    script = my_readfile(script_name);
-    free_array_char(script);
+    sim->aircraft_list = create_aircraft_list(script);
+    sim->tower_list = create_tower_list(script);
+    if (!sim->aircraft_list || !sim->tower_list) {
+        destroy_simulation(sim);
+        return NULL;
+    }
     return sim;
 }
 
 void destroy_simulation(simulation_t *sim)
 {
+    if (sim->aircraft_list)
+        destroy_aircraft_list(sim->aircraft_list);
+    if (sim->tower_list)
+        destroy_tower_list(sim->tower_list);
     free(sim);
 }

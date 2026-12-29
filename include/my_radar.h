@@ -9,16 +9,16 @@
     #define MY_RADAR_H
     #include "utils.h"
     #include "core.h"
-    #include "parser.h"
     #include "aircraft.h"
     #include "tower.h"
+    #include "parser.h"
 
 typedef struct radar_s {
     sfRenderWindow *window;
     simulation_t *sim;
 } radar_t;
 
-radar_t *create_radar(const char *name);
+radar_t *create_radar(script_data_t **script);
 void destroy_radar(radar_t *radar);
 
 #endif
