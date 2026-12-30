@@ -10,7 +10,7 @@
     #include "aircraft.h"
     #include "tower.h"
 
-    #define HUD_LINES 5
+    #define HUD_LINES 6
     #define BAND_PERIOD 90
     #define NIGHT_W 700
     #define TWILIGHT_STEPS 24
