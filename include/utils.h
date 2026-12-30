@@ -15,6 +15,7 @@
     #include <stdlib.h>
     #include <unistd.h>
     #include <math.h>
+    #include <string.h>
     #include <SFML/Graphics.h>
     #include <SFML/Window.h>
     #include <SFML/System.h>
