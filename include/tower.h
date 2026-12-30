@@ -31,6 +31,7 @@ typedef struct script_row_s script_row_t;
 typedef struct script_data_s script_data_t;
 
 /* TOWER_T'S FUNCTIONS */
+tower_t *create_tower(script_row_t *row);
 void destroy_tower(tower_t *tower);
 
 /* TOWER_NODE_T'S FUNCTIONS */

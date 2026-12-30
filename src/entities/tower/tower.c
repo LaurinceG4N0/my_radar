@@ -7,7 +7,35 @@
 
 #include "my_radar.h"
 
+tower_t *create_tower(script_row_t *row)
+{
+    tower_t *tower = malloc(sizeof(tower_t));
+    sfVector2f scale;
+
+    if (!tower)
+        return NULL;
+    tower->texture = load_texture("./assets/img/tower.png");
+    tower->sprite = create_sprite(tower->texture);
+    if (!tower->sprite) {
+        destroy_tower(tower);
+        return NULL;
+    }
+    tower->position = (sfVector2f){(float)row->numbers[0],
+        (float)row->numbers[1]};
+    tower->radius = row->numbers[2];
+    scale = (sfVector2f){(tower->radius / 512.0f), (tower->radius / 512.0f)};
+    sfSprite_setPosition(tower->sprite, tower->position);
+    sfSprite_setScale(tower->sprite, scale);
+    return tower;
+}
+
 void destroy_tower(tower_t *tower)
 {
+    if (tower == NULL)
+        return;
+    if (tower->texture)
+        sfTexture_destroy(tower->texture);
+    if (tower->sprite)
+        sfSprite_destroy(tower->sprite);
     free(tower);
 }
