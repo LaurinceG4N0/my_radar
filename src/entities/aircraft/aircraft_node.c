@@ -16,6 +16,9 @@ aircraft_node_t *create_aircraft_node(aircraft_t *aircraft)
     node->curr = aircraft;
     node->prev = NULL;
     node->next = NULL;
+    node->cell_prev = NULL;
+    node->cell_next = NULL;
+    node->cell = -1;
     return node;
 }
 

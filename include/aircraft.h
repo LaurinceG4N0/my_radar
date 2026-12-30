@@ -37,6 +37,9 @@ typedef struct aircraft_node_s {
     aircraft_t *curr;
     struct aircraft_node_s *prev;
     struct aircraft_node_s *next;
+    struct aircraft_node_s *cell_prev;
+    struct aircraft_node_s *cell_next;
+    int cell;
 } aircraft_node_t;
 
 typedef struct aircraft_list_s {

@@ -17,7 +17,7 @@ static void draw_area(radar_t *radar, tower_t *tower)
     sfCircleShape_setRadius(tower->circle, tower->radius);
     sfCircleShape_setFillColor(tower->circle, (sfColor){150, 200, 235, 25});
     sfCircleShape_setOutlineColor(tower->circle, tower->color);
-    sfCircleShape_setOutlineThickness(tower->circle, 1.5f);
+    sfCircleShape_setOutlineThickness(tower->circle, 2.0f);
     sfRenderWindow_drawCircleShape(radar->window, tower->circle, NULL);
 }
 

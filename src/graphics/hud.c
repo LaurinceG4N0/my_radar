@@ -68,9 +68,9 @@ hud_t *create_hud(void)
 void draw_hud(radar_t *radar, int seconds)
 {
     char const *labels[HUD_LINES] = {"Temps : ", "En vol : ",
-        "En attente : ", "Atterris : ", "Tours : "};
+        "En attente : ", "Atterris : ", "Crashed : ", "Tours : "};
     int values[HUD_LINES] = {seconds, 0, 0, radar->sim->landed,
-        (int)radar->sim->tower_list->count};
+        radar->sim->crashed, (int)radar->sim->tower_list->count};
 
     count_states(radar->sim->aircraft_list, &values[1], &values[2]);
     sfRenderWindow_drawRectangleShape(radar->window, radar->hud->panel, NULL);
