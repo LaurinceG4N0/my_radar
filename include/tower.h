@@ -9,8 +9,10 @@
     #define TOWER_H
 
 typedef struct tower_s {
+    sfTexture *texture;
+    sfSprite *sprite;
     sfVector2f position;
-    sfVector2f radius;
+    int radius;
 } tower_t;
 
 typedef struct tower_node_s {

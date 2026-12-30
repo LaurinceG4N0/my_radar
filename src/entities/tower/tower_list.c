@@ -21,11 +21,22 @@ tower_list_t *init_tower_list(void)
 
 tower_list_t *create_tower_list(script_data_t **script)
 {
+    tower_t *tower = NULL;
+    script_data_t *curr = *script;
     tower_list_t *list = init_tower_list();
 
     if (!list)
         return NULL;
-    (void)script;
+    for (; curr; curr = curr->next) {
+        if (curr->row->letter != 'T')
+            continue;
+        tower = create_tower(curr->row);
+        if (!tower) {
+            destroy_tower_list(list);
+            return NULL;
+        }
+        tower_list_push_back(list, tower);
+    }
     return list;
 }
 

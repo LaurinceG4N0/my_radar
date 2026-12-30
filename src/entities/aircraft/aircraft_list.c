@@ -21,11 +21,22 @@ aircraft_list_t *init_aircraft_list(void)
 
 aircraft_list_t *create_aircraft_list(script_data_t **script)
 {
+    aircraft_t *aircraft = NULL;
     aircraft_list_t *list = init_aircraft_list();
+    script_data_t *curr = *script;
 
     if (!list)
         return NULL;
-    (void)script;
+    for (; curr; curr = curr->next) {
+        if (curr->row->letter != 'A')
+            continue;
+        aircraft = create_aircraft(curr->row);
+        if (!aircraft) {
+            destroy_aircraft_list(list);
+            return NULL;
+        }
+        aircraft_list_push_back(list, aircraft);
+    }
     return list;
 }
 
