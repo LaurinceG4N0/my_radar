@@ -24,6 +24,7 @@ typedef struct simulation_s {
 } simulation_t;
 
 simulation_t *create_simulation(script_data_t **script);
+void update_simulation(simulation_t *sim, float current_time);
 void destroy_simulation(simulation_t *sim);
 
 #endif

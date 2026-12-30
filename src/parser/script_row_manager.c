@@ -19,12 +19,41 @@ static script_row_t *init_script_row(void)
     return row;
 }
 
+static void normalize_spaces(char *line)
+{
+    for (int i = 0; line[i]; ++i)
+        if (line[i] == '\t' || line[i] == '\r')
+            line[i] = ' ';
+}
+
+static void parse_numbers(char **line, script_row_t *row, int expected)
+{
+    int error = 0;
+    int count = 0;
+
+    row->numbers = malloc(sizeof(int) * expected);
+    for (int i = 1; row->numbers && line[i]; ++i) {
+        if (!line[i][0])
+            continue;
+        if (count == expected) {
+            error = 1;
+            break;
+        }
+        row->numbers[count] = my_getnbr(line[i], &error);
+        count++;
+    }
+    row->count = (error || count != expected) ? -1 : count;
+}
+
 script_row_t *create_script_row(char *line)
 {
     char **line_splitted = NULL;
     script_row_t *row = NULL;
 
-    if (!line || line[1] != ' ')
+    if (!line || !line[0])
+        return NULL;
+    normalize_spaces(line);
+    if (line[1] != ' ')
         return NULL;
     row = init_script_row();
     if (!row)
@@ -44,43 +73,18 @@ script_row_t *create_script_row(char *line)
 
 void parse_aircraft(char **line, script_row_t **row)
 {
-    int error = 0;
-
     if (!line)
         return;
     (*row)->letter = 'A';
-    (*row)->count = 6;
-    (*row)->numbers = malloc(sizeof(int) * 6);
-    for (int i = 1; line[i]; ++i) {
-        if (i > 7) {
-            (*row)->count = -1;
-            return;
-        }
-        (*row)->numbers[i - 1] = my_getnbr(line[i], &error);
-    }
-    if (error)
-        (*row)->count = -1;
+    parse_numbers(line, *row, 6);
 }
 
 void parse_tower(char **line, script_row_t **row)
 {
-    int error = 0;
-
     if (!line)
         return;
     (*row)->letter = 'T';
-    (*row)->count = 3;
-    (*row)->numbers = malloc(sizeof(int) * 3);
-    for (int i = 1; line[i]; ++i) {
-        if (i > 4) {
-            (*row)->count = -1;
-            return;
-        }
-        (*row)->numbers[i - 1] = my_getnbr(line[i], &error);
-        //my_printf("number: %d | error: %d\n", (*row)->numbers[i - 1], error);
-    }
-    if (error)
-        (*row)->count = -1;
+    parse_numbers(line, *row, 3);
 }
 
 int validate_script_row(script_row_t *row)

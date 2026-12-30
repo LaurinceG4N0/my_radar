@@ -7,6 +7,7 @@
 
 #ifndef AIRCRAFT_H
     #define AIRCRAFT_H
+    #include "utils.h"
 
 typedef enum {
     TAKEOFF,
@@ -40,8 +41,6 @@ typedef struct aircraft_list_s {
     size_t count;
 } aircraft_list_t;
 
-typedef struct radar_s radar_t;
-
 typedef struct script_row_s script_row_t;
 
 typedef struct script_data_s script_data_t;
@@ -49,8 +48,7 @@ typedef struct script_data_s script_data_t;
 /* AIRCRAFT_T'S FUNCTIONS */
 aircraft_t *create_aircraft(script_row_t *infos);
 void aircraft_set_direction(aircraft_t **aircraft);
-void update_aircraft(radar_t *radar, aircraft_t *aircraft);
-void draw_aircraft(radar_t *radar, aircraft_t *aircraft);
+void update_aircraft(aircraft_t *aircraft, float current_time);
 void destroy_aircraft(aircraft_t *aircraft);
 
 /* AIRCRAFT_NODE_T'S FUNCTIONS */

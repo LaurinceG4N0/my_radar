@@ -25,7 +25,9 @@ tower_t *create_tower(script_row_t *row)
         (float)row->numbers[1]};
     tower->radius = row->numbers[2];
     scale = (sfVector2f){(tower->radius / 512.0f), (tower->radius / 512.0f)};
-    sfSprite_setPosition(tower->sprite, tower->position);
+    sfSprite_setPosition(tower->sprite, (sfVector2f){
+        tower->position.x - tower->radius / 2.0f,
+        tower->position.y - tower->radius / 2.0f});
     sfSprite_setScale(tower->sprite, scale);
     return tower;
 }
@@ -38,5 +40,7 @@ void destroy_tower(tower_t *tower)
         sfTexture_destroy(tower->texture);
     if (tower->sprite)
         sfSprite_destroy(tower->sprite);
+    if (tower->circle)
+        sfCircleShape_destroy(tower->circle);
     free(tower);
 }

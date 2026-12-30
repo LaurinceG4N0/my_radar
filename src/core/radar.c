@@ -26,6 +26,13 @@ radar_t *create_radar(script_data_t **script)
     return radar;
 }
 
+static void update_radar(radar_t *radar)
+{
+    sfTime elapsed = sfClock_getElapsedTime(radar->clock);
+
+    update_simulation(radar->sim, elapsed.microseconds / 1e6);
+}
+
 int launch_radar(script_data_t **script)
 {
     radar_t *radar = create_radar(script);
@@ -35,20 +42,11 @@ int launch_radar(script_data_t **script)
     sfRenderWindow_setFramerateLimit(radar->window, FPS);
     while (sfRenderWindow_isOpen(radar->window)) {
         handle_events(radar);
+        update_radar(radar);
         draw_radar(radar);
     }
     destroy_radar(radar);
     return (0);
-}
-
-void handle_events(radar_t *radar)
-{
-    sfEvent event = {0};
-
-    while (sfRenderWindow_pollEvent(radar->window, &event)) {
-        if (event.type == sfEvtClosed)
-            sfRenderWindow_close(radar->window);
-    }
 }
 
 void draw_radar(radar_t *radar)
@@ -70,6 +68,8 @@ void destroy_radar(radar_t *radar)
         sfTexture_destroy(radar->texture);
     if (radar->sprite)
         sfSprite_destroy(radar->sprite);
+    if (radar->clock)
+        sfClock_destroy(radar->clock);
     if (radar->sim)
         destroy_simulation(radar->sim);
     free(radar);

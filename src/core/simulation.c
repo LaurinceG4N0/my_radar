@@ -15,6 +15,8 @@ simulation_t *create_simulation(script_data_t **script)
         return NULL;
     sim->show_sprite = 1;
     sim->show_hitbox = 1;
+    sim->landed = 0;
+    sim->crashed = 0;
     sim->aircraft_list = create_aircraft_list(script);
     sim->tower_list = create_tower_list(script);
     if (!sim->aircraft_list || !sim->tower_list) {
@@ -31,4 +33,19 @@ void destroy_simulation(simulation_t *sim)
     if (sim->tower_list)
         destroy_tower_list(sim->tower_list);
     free(sim);
+}
+
+void update_simulation(simulation_t *sim, float current_time)
+{
+    aircraft_node_t *curr = sim->aircraft_list->head;
+    aircraft_node_t *next = NULL;
+
+    for (; curr; curr = next) {
+        next = curr->next;
+        update_aircraft(curr->curr, current_time);
+        if (curr->curr->state == ARRIVED) {
+            sim->landed++;
+            aircraft_list_remove(sim->aircraft_list, curr);
+        }
+    }
 }

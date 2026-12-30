@@ -28,7 +28,7 @@ int my_strcmp(const char *first, const char *second)
             return first[idx] - second[idx];
         idx++;
     }
-    return (0);
+    return first[idx] - second[idx];
 }
 
 char *my_strdup(const char *str)

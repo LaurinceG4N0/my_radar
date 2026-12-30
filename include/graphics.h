@@ -10,6 +10,8 @@
     #include "aircraft.h"
     #include "tower.h"
 
+typedef struct radar_s radar_t;
+
 void draw_tower(radar_t *radar, tower_t *tower);
 void draw_tower_list(radar_t *radar, tower_list_t *list);
 void draw_aircraft(radar_t *radar, aircraft_t *aircraft);

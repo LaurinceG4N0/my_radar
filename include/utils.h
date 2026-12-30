@@ -21,8 +21,6 @@
 
 int my_printf(const char *format, ...);
 
-char **my_readfile(const char *filename);
-
 int my_strlen(const char *str);
 char *my_strdup(const char *str);
 int my_strcmp(const char *first, const char *second);
@@ -33,6 +31,7 @@ char **split_str(char const *str, char delim);
 void free_array_char(char **array);
 
 int display_message(int ac, char **av, int code);
+int display_error(int ac, char **av, int code);
 
 sfRenderWindow *create_window(char *name, int win_w, int win_h);
 sfTexture *load_texture(char *pathname);

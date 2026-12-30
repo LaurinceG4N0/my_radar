@@ -9,10 +9,10 @@
 
 void draw_tower(radar_t *radar, tower_t *tower)
 {
-    sfVector2f pos = sfSprite_getPosition(tower->sprite);
+    sfVector2f pos = tower->position;
 
-    pos.x -= tower->radius / 2;
-    pos.y -= tower->radius / 2;
+    pos.x -= tower->radius;
+    pos.y -= tower->radius;
     tower->color = sfRed;
     sfCircleShape_setPosition(tower->circle, pos);
     sfCircleShape_setRadius(tower->circle, tower->radius);

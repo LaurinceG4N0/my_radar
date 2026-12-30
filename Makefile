@@ -13,13 +13,15 @@ SRCS = ./src/main.c \
 	./src/**/*.c \
 	./src/**/**/*.c
 
+HEADERS = $(wildcard ./include/*.h)
+
 LIBS_CSFML = -lcsfml-audio -lcsfml-graphics -lcsfml-system -lcsfml-window
 
 LIBS_UTILS = -lm
 
 CFLAGS = -I./include/ -Wall -Wextra -Werror -g3
 
-TEST_FLAGS = -I./includes/ ./tests/*.c -lcriterion --coverage
+TEST_FLAGS = -I./include/ ./tests/*.c -lcriterion --coverage
 
 TEST_SRC =
 
@@ -27,7 +29,7 @@ UNIT_TESTS = unit_tests
 
 all : $(NAME)
 
-$(NAME) : $(SRCS)
+$(NAME) : $(SRCS) $(HEADERS)
 
 	$(CC) -o $(NAME) $(SRCS) $(CFLAGS) $(LIBS_CSFML) $(LIBS_UTILS)
 

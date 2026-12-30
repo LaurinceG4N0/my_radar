@@ -10,7 +10,8 @@
     #define SUCCESS 0
     #define ERROR_FILE_OPEN 1
     #define ERROR_PARSE_DATA 2
-
+    #define ERROR_ARGS 3
+    #define ERROR_RADAR 4
 
 typedef struct script_row_s {
     char letter;

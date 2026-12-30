@@ -7,6 +7,7 @@
 
 #ifndef TOWER_H
     #define TOWER_H
+    #include "utils.h"
 
 typedef struct tower_s {
     sfTexture *texture;
@@ -34,7 +35,6 @@ typedef struct script_data_s script_data_t;
 
 /* TOWER_T'S FUNCTIONS */
 tower_t *create_tower(script_row_t *row);
-void tower_set_circle(tower_t *tower);
 void destroy_tower(tower_t *tower);
 
 /* TOWER_NODE_T'S FUNCTIONS */

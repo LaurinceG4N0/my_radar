@@ -21,16 +21,15 @@ int parse_script(const char *script_name, script_data_t **datas)
         len_line = my_strlen(line);
         if (len_line > 0 && line[len_line - 1] == '\n')
             line[len_line - 1] = '\0';
-        my_printf("%s\n", line);
         if (add_script_data(datas, line)) {
             result = ERROR_PARSE_DATA;
             break;
         }
     }
-    if (line)
-        free(line);
-    if (script_file)
-        fclose(script_file);
+    free(line);
+    fclose(script_file);
+    if (!*datas)
+        result = ERROR_PARSE_DATA;
     return (result);
 }
 
