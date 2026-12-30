@@ -63,7 +63,11 @@ void destroy_radar(radar_t *radar)
     if (!radar)
         return;
     if (radar->window)
-        sfRenderWindow_close(radar->window);
+        sfRenderWindow_destroy(radar->window);
+    if (radar->texture)
+        sfTexture_destroy(radar->texture);
+    if (radar->sprite)
+        sfSprite_destroy(radar->sprite);
     if (radar->sim)
         destroy_simulation(radar->sim);
     free(radar);
