@@ -15,7 +15,7 @@ static sfRectangleShape *create_panel(void)
         return NULL;
     sfRectangleShape_setSize(panel, (sfVector2f){280.0f, 200.0f});
     sfRectangleShape_setPosition(panel, (sfVector2f){WIN_W - 300.0f, 20.0f});
-    sfRectangleShape_setFillColor(panel, (sfColor){0, 0, 0, 170});
+    sfRectangleShape_setFillColor(panel, (sfColor){0, 0, 0, 100});
     return panel;
 }
 
@@ -60,7 +60,7 @@ hud_t *create_hud(void)
         return NULL;
     }
     for (int i = 0; i < HUD_LINES; ++i)
-        hud->lines[i] = create_text(hud->font, i ? 24 : 34,
+        hud->lines[i] = create_text(hud->font, i ? 20 : 26,
             (sfVector2f){WIN_W - 280.0f, i ? 40.0f + i * 34.0f : 26.0f});
     return hud;
 }

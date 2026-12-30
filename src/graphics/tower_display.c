@@ -12,12 +12,12 @@ static void draw_area(radar_t *radar, tower_t *tower)
     sfVector2f pos = {tower->position.x - tower->radius,
         tower->position.y - tower->radius};
 
-    tower->color = (sfColor){255, 80, 40, 255};
+    tower->color = (sfColor){150, 200, 235, 140};
     sfCircleShape_setPosition(tower->circle, pos);
     sfCircleShape_setRadius(tower->circle, tower->radius);
-    sfCircleShape_setFillColor(tower->circle, (sfColor){255, 80, 40, 60});
+    sfCircleShape_setFillColor(tower->circle, (sfColor){150, 200, 235, 25});
     sfCircleShape_setOutlineColor(tower->circle, tower->color);
-    sfCircleShape_setOutlineThickness(tower->circle, 3.0f);
+    sfCircleShape_setOutlineThickness(tower->circle, 1.5f);
     sfRenderWindow_drawCircleShape(radar->window, tower->circle, NULL);
 }
 

@@ -36,9 +36,9 @@ static void aircraft_set_data(aircraft_t *aircraft, script_row_t *infos)
 static void aircraft_set_hitbox(sfRectangleShape *rect)
 {
     sfRectangleShape_setSize(rect, (sfVector2f){HITBOX, HITBOX});
-    sfRectangleShape_setFillColor(rect, (sfColor){0, 0, 0, 90});
-    sfRectangleShape_setOutlineColor(rect, (sfColor){57, 255, 20, 255});
-    sfRectangleShape_setOutlineThickness(rect, 2.0f);
+    sfRectangleShape_setFillColor(rect, sfTransparent);
+    sfRectangleShape_setOutlineColor(rect, (sfColor){210, 235, 220, 150});
+    sfRectangleShape_setOutlineThickness(rect, 1.0f);
 }
 
 aircraft_t *create_aircraft(script_row_t *infos)
