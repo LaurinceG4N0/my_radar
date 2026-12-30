@@ -26,6 +26,38 @@ radar_t *create_radar(script_data_t **script)
     return radar;
 }
 
+int launch_radar(script_data_t **script)
+{
+    radar_t *radar = create_radar(script);
+
+    if (!radar)
+        return (1);
+    sfRenderWindow_setFramerateLimit(radar->window, FPS);
+    while (sfRenderWindow_isOpen(radar->window)) {
+        handle_events(radar);
+        draw_radar(radar);
+    }
+    destroy_radar(radar);
+    return (0);
+}
+
+void handle_events(radar_t *radar)
+{
+    sfEvent event = {0};
+
+    while (sfRenderWindow_pollEvent(radar->window, &event)) {
+        if (event.type == sfEvtClosed)
+            sfRenderWindow_close(radar->window);
+    }
+}
+
+void draw_radar(radar_t *radar)
+{
+    sfRenderWindow_clear(radar->window, sfBlack);
+    sfRenderWindow_drawSprite(radar->window, radar->sprite, NULL);
+    sfRenderWindow_display(radar->window);
+}
+
 void destroy_radar(radar_t *radar)
 {
     if (!radar)

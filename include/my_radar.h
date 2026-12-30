@@ -22,6 +22,9 @@ typedef struct radar_s {
 } radar_t;
 
 radar_t *create_radar(script_data_t **script);
+int launch_radar(script_data_t **script);
+void handle_events(radar_t *radar);
+void draw_radar(radar_t *radar);
 void destroy_radar(radar_t *radar);
 
 #endif
