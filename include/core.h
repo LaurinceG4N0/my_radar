@@ -17,6 +17,7 @@
 typedef struct simulation_s {
     aircraft_list_t *aircraft_list;
     tower_list_t *tower_list;
+    aircraft_node_t **grid;
     int show_sprite;
     int show_hitbox;
     int landed;

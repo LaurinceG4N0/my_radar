@@ -19,7 +19,10 @@ simulation_t *create_simulation(script_data_t **script)
     sim->crashed = 0;
     sim->aircraft_list = create_aircraft_list(script);
     sim->tower_list = create_tower_list(script);
-    if (!sim->aircraft_list || !sim->tower_list) {
+    sim->grid = malloc(sizeof(aircraft_node_t *) * GRID_SIZE);
+    if (sim->grid)
+        memset(sim->grid, 0, sizeof(aircraft_node_t *) * GRID_SIZE);
+    if (!sim->aircraft_list || !sim->tower_list || !sim->grid) {
         destroy_simulation(sim);
         return NULL;
     }
