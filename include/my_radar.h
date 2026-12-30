@@ -12,6 +12,7 @@
     #include "aircraft.h"
     #include "tower.h"
     #include "parser.h"
+    #include "graphics.h"
 
 typedef struct radar_s {
     sfRenderWindow *window;

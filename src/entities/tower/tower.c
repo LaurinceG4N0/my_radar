@@ -16,7 +16,8 @@ tower_t *create_tower(script_row_t *row)
         return NULL;
     tower->texture = load_texture("./assets/img/tower.png");
     tower->sprite = create_sprite(tower->texture);
-    if (!tower->sprite) {
+    tower->circle = sfCircleShape_create();
+    if (!tower->sprite || !tower->circle) {
         destroy_tower(tower);
         return NULL;
     }

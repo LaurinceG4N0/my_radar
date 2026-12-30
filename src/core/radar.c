@@ -55,6 +55,8 @@ void draw_radar(radar_t *radar)
 {
     sfRenderWindow_clear(radar->window, sfBlack);
     sfRenderWindow_drawSprite(radar->window, radar->sprite, NULL);
+    draw_tower_list(radar, radar->sim->tower_list);
+    draw_aircraft_list(radar, radar->sim->aircraft_list);
     sfRenderWindow_display(radar->window);
 }
 

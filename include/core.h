@@ -17,7 +17,10 @@ typedef struct script_data_s script_data_t;
 typedef struct simulation_s {
     aircraft_list_t *aircraft_list;
     tower_list_t *tower_list;
-    int running;
+    int show_sprite;
+    int show_hitbox;
+    int landed;
+    int crashed;
 } simulation_t;
 
 simulation_t *create_simulation(script_data_t **script);

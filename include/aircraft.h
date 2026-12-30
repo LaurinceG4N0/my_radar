@@ -22,8 +22,10 @@ typedef struct aircraft_s {
     sfVector2f position;
     sfVector2f arrival;
     sfVector2f direction;
+    sfRectangleShape *rect;
     float speed;
     float delay;
+    float delta_time;
 } aircraft_t;
 
 typedef struct aircraft_node_s {
@@ -38,6 +40,8 @@ typedef struct aircraft_list_s {
     size_t count;
 } aircraft_list_t;
 
+typedef struct radar_s radar_t;
+
 typedef struct script_row_s script_row_t;
 
 typedef struct script_data_s script_data_t;
@@ -45,6 +49,8 @@ typedef struct script_data_s script_data_t;
 /* AIRCRAFT_T'S FUNCTIONS */
 aircraft_t *create_aircraft(script_row_t *infos);
 void aircraft_set_direction(aircraft_t **aircraft);
+void update_aircraft(radar_t *radar, aircraft_t *aircraft);
+void draw_aircraft(radar_t *radar, aircraft_t *aircraft);
 void destroy_aircraft(aircraft_t *aircraft);
 
 /* AIRCRAFT_NODE_T'S FUNCTIONS */

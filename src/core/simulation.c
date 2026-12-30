@@ -13,7 +13,8 @@ simulation_t *create_simulation(script_data_t **script)
 
     if (!sim)
         return NULL;
-    sim->running = 0;
+    sim->show_sprite = 1;
+    sim->show_hitbox = 1;
     sim->aircraft_list = create_aircraft_list(script);
     sim->tower_list = create_tower_list(script);
     if (!sim->aircraft_list || !sim->tower_list) {

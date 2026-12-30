@@ -7,14 +7,32 @@
 
 #include "my_radar.h"
 
-aircraft_t *create_aircraft(script_row_t *infos)
+aircraft_t *init_aircraft()
 {
     aircraft_t *aircraft = malloc(sizeof(aircraft_t));
 
+    if (!aircraft)
+        return NULL;
     aircraft->state = TAKEOFF;
+    aircraft->texture = NULL;
+    aircraft->sprite = NULL;
+    aircraft->rect = NULL;
+    aircraft->speed = 0.0f;
+    aircraft->delay = 0.0f;
+    aircraft->delta_time = 0.0f;
+    return aircraft;
+}
+
+aircraft_t *create_aircraft(script_row_t *infos)
+{
+    aircraft_t *aircraft = init_aircraft();
+
+    if (!aircraft)
+        return NULL;
     aircraft->texture = load_texture("./assets/img/aircraft.png");
     aircraft->sprite = create_sprite(aircraft->texture);
-    if (!aircraft->sprite) {
+    aircraft->rect = sfRectangleShape_create();
+    if (!aircraft->sprite || !aircraft->rect) {
         destroy_aircraft(aircraft);
         return NULL;
     }
