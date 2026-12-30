@@ -20,7 +20,7 @@ int main(int ac, char **av)
         destroy_script(&script);
         return display_message(ac, av, 1);
     }
-    display_script(script);
+    radar = create_radar(&script);
     destroy_script(&script);
     if (!radar)
         return (84);
