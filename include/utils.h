@@ -9,6 +9,7 @@
     #define UTILS_H
     #define WIN_W 1920
     #define WIN_H 1080
+    #define FPS 32
     #define MAX_LINES 100
     #include <stdio.h>
     #include <stdarg.h>

@@ -15,6 +15,9 @@
 
 typedef struct radar_s {
     sfRenderWindow *window;
+    sfTexture *texture;
+    sfSprite *sprite;
+    sfClock *clock;
     simulation_t *sim;
 } radar_t;
 

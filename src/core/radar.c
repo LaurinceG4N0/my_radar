@@ -14,8 +14,12 @@ radar_t *create_radar(script_data_t **script)
     if (!radar)
         return NULL;
     radar->window = create_window("MY_RADAR", WIN_W, WIN_H);
+    radar->texture = load_texture("./assets/img/world_map.jpg");
+    radar->sprite = create_sprite(radar->texture);
+    radar->clock = sfClock_create();
     radar->sim = create_simulation(script);
-    if (!radar->window || !radar->sim) {
+    if (!radar->window || !radar->sim || !radar->sprite
+        || !radar->clock) {
         destroy_radar(radar);
         return NULL;
     }
