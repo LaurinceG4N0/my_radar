@@ -17,8 +17,10 @@ typedef enum {
 
 typedef struct aircraft_s {
     aircraft_state_t state;
+    sfTexture *texture;
+    sfSprite *sprite;
     sfVector2f position;
-    sfVector2f dest;
+    sfVector2f arrival;
     sfVector2f direction;
     float speed;
     float delay;
