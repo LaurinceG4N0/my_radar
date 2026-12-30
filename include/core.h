@@ -7,12 +7,12 @@
 
 #ifndef CORE_H
     #define CORE_H
-
-typedef struct aircraft_list_s aircraft_list_t;
-
-typedef struct tower_list_s tower_list_t;
-
-typedef struct script_data_s script_data_t;
+    #define CELL 40
+    #define GRID_W 48
+    #define GRID_H 27
+    #define GRID_SIZE 1296
+    #include "aircraft.h"
+    #include "tower.h"
 
 typedef struct simulation_s {
     aircraft_list_t *aircraft_list;
