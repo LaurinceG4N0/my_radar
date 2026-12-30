@@ -31,6 +31,13 @@ $(NAME) : $(SRCS)
 
 	$(CC) -o $(NAME) $(SRCS) $(CFLAGS) $(LIBS_CSFML) $(LIBS_UTILS)
 
+ALL_GOALS := $(MAKECMDGOALS)
+
+ARGS := $(subst $(word 1, $(ALL_GOALS)), , $(ALL_GOALS))
+
+mem_leaks :
+	valgrind ./$(NAME) $(ARGS)
+
 unit_tests : fclean all
 
 	$(CC) -o $(UNIT_TESTS) $(TEST_SRC) $(TEST_FLAGS)
