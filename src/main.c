@@ -9,7 +9,6 @@
 
 int main(int ac, char **av)
 {
-    radar_t *radar = NULL;
     script_data_t *script = NULL;
 
     if (ac != 2)
@@ -20,10 +19,10 @@ int main(int ac, char **av)
         destroy_script(&script);
         return display_message(ac, av, 1);
     }
-    radar = create_radar(&script);
-    destroy_script(&script);
-    if (!radar)
+    if (launch_radar(&script)) {
+        destroy_script(&script);
         return (84);
-    destroy_radar(radar);
+    }
+    destroy_script(&script);
     return (0);
 }
