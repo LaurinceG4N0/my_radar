@@ -43,6 +43,8 @@ typedef struct script_row_s script_row_t;
 typedef struct script_data_s script_data_t;
 
 /* AIRCRAFT_T'S FUNCTIONS */
+aircraft_t *create_aircraft(script_row_t *infos);
+void aircraft_set_direction(aircraft_t **aircraft);
 void destroy_aircraft(aircraft_t *aircraft);
 
 /* AIRCRAFT_NODE_T'S FUNCTIONS */
