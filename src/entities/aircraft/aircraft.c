@@ -33,6 +33,14 @@ static void aircraft_set_data(aircraft_t *aircraft, script_row_t *infos)
     aircraft->delay = (float)infos->numbers[5];
 }
 
+static void aircraft_set_hitbox(sfRectangleShape *rect)
+{
+    sfRectangleShape_setSize(rect, (sfVector2f){HITBOX, HITBOX});
+    sfRectangleShape_setFillColor(rect, (sfColor){0, 0, 0, 90});
+    sfRectangleShape_setOutlineColor(rect, (sfColor){57, 255, 20, 255});
+    sfRectangleShape_setOutlineThickness(rect, 2.0f);
+}
+
 aircraft_t *create_aircraft(script_row_t *infos)
 {
     aircraft_t *aircraft = init_aircraft();
@@ -47,6 +55,7 @@ aircraft_t *create_aircraft(script_row_t *infos)
         return NULL;
     }
     aircraft_set_data(aircraft, infos);
+    aircraft_set_hitbox(aircraft->rect);
     aircraft_set_direction(&aircraft);
     aircraft_place_sprite(aircraft);
     return aircraft;

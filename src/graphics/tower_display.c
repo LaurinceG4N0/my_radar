@@ -7,19 +7,26 @@
 
 #include "my_radar.h"
 
-void draw_tower(radar_t *radar, tower_t *tower)
+static void draw_area(radar_t *radar, tower_t *tower)
 {
-    sfVector2f pos = tower->position;
+    sfVector2f pos = {tower->position.x - tower->radius,
+        tower->position.y - tower->radius};
 
-    pos.x -= tower->radius;
-    pos.y -= tower->radius;
-    tower->color = sfRed;
+    tower->color = (sfColor){255, 80, 40, 255};
     sfCircleShape_setPosition(tower->circle, pos);
     sfCircleShape_setRadius(tower->circle, tower->radius);
-    sfCircleShape_setFillColor(tower->circle, sfTransparent);
+    sfCircleShape_setFillColor(tower->circle, (sfColor){255, 80, 40, 60});
     sfCircleShape_setOutlineColor(tower->circle, tower->color);
-    sfCircleShape_setOutlineThickness(tower->circle, 1.5f);
+    sfCircleShape_setOutlineThickness(tower->circle, 3.0f);
     sfRenderWindow_drawCircleShape(radar->window, tower->circle, NULL);
+}
+
+void draw_tower(radar_t *radar, tower_t *tower)
+{
+    if (radar->sim->show_hitbox)
+        draw_area(radar, tower);
+    if (radar->sim->show_sprite)
+        sfRenderWindow_drawSprite(radar->window, tower->sprite, NULL);
 }
 
 void draw_tower_list(radar_t *radar, tower_list_t *list)

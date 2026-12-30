@@ -16,6 +16,7 @@ int display_usage(void)
     my_printf("OPTIONS\n");
     my_printf("\t-h print the usage and quit.\n");
     my_printf("USER INTERACTIONS\n");
+    my_printf("\t'Escape' key quit the simulation.\n");
     my_printf("\t'L' key enable/disable hitboxes and areas.\n");
     my_printf("\t'S' key enable/disable sprites.\n");
     return (0);

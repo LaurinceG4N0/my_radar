@@ -10,6 +10,7 @@
     #include "utils.h"
     #define PLANE_W 20
     #define PLANE_H 19
+    #define HITBOX 20
 
 typedef enum {
     TAKEOFF,

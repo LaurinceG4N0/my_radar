@@ -20,6 +20,8 @@ typedef struct radar_s {
     sfSprite *sprite;
     sfClock *clock;
     simulation_t *sim;
+    night_band_t *night;
+    hud_t *hud;
 } radar_t;
 
 radar_t *create_radar(script_data_t **script);

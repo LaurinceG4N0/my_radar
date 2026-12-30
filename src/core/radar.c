@@ -7,19 +7,26 @@
 
 #include "my_radar.h"
 
+static int load_radar(radar_t *radar, script_data_t **script)
+{
+    radar->window = create_window("MY_RADAR", WIN_W, WIN_H);
+    radar->texture = load_texture("./assets/img/world_map_day.jpg");
+    radar->sprite = create_sprite(radar->texture);
+    radar->clock = sfClock_create();
+    radar->sim = create_simulation(script);
+    radar->night = create_night_band();
+    radar->hud = create_hud();
+    return (!radar->window || !radar->sim || !radar->sprite
+        || !radar->clock || !radar->night || !radar->hud);
+}
+
 radar_t *create_radar(script_data_t **script)
 {
     radar_t *radar = malloc(sizeof(radar_t));
 
     if (!radar)
         return NULL;
-    radar->window = create_window("MY_RADAR", WIN_W, WIN_H);
-    radar->texture = load_texture("./assets/img/world_map.jpg");
-    radar->sprite = create_sprite(radar->texture);
-    radar->clock = sfClock_create();
-    radar->sim = create_simulation(script);
-    if (!radar->window || !radar->sim || !radar->sprite
-        || !radar->clock) {
+    if (load_radar(radar, script)) {
         destroy_radar(radar);
         return NULL;
     }
@@ -51,10 +58,15 @@ int launch_radar(script_data_t **script)
 
 void draw_radar(radar_t *radar)
 {
+    sfTime elapsed = sfClock_getElapsedTime(radar->clock);
+    float seconds = elapsed.microseconds / 1e6;
+
     sfRenderWindow_clear(radar->window, sfBlack);
     sfRenderWindow_drawSprite(radar->window, radar->sprite, NULL);
+    draw_night_band(radar, seconds);
     draw_tower_list(radar, radar->sim->tower_list);
     draw_aircraft_list(radar, radar->sim->aircraft_list);
+    draw_hud(radar, (int)seconds);
     sfRenderWindow_display(radar->window);
 }
 
@@ -72,5 +84,7 @@ void destroy_radar(radar_t *radar)
         sfClock_destroy(radar->clock);
     if (radar->sim)
         destroy_simulation(radar->sim);
+    destroy_night_band(radar->night);
+    destroy_hud(radar->hud);
     free(radar);
 }
