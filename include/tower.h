@@ -25,6 +25,7 @@ typedef struct tower_list_s {
     size_t count;
 } tower_list_t;
 
+typedef struct script_row_s script_row_t;
 typedef struct script_data_s script_data_t;
 
 /* TOWER_T'S FUNCTIONS */

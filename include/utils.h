@@ -35,5 +35,7 @@ void free_array_char(char **array);
 int display_message(int ac, char **av, int code);
 
 sfRenderWindow *create_window(char *name, int win_w, int win_h);
+sfTexture *load_texture(char *pathname);
+sfSprite *create_sprite(sfTexture *texture);
 
 #endif

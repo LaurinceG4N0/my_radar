@@ -38,6 +38,8 @@ typedef struct aircraft_list_s {
     size_t count;
 } aircraft_list_t;
 
+typedef struct script_row_s script_row_t;
+
 typedef struct script_data_s script_data_t;
 
 /* AIRCRAFT_T'S FUNCTIONS */
