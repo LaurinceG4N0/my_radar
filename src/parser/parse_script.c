@@ -7,26 +7,32 @@
 
 #include "my_radar.h"
 
-int parse_script(const char *script_name, script_data_t **datas)
+static int read_script(FILE *script_file, script_data_t **datas)
 {
-    FILE *script_file = fopen(script_name, "r");
     char *line = NULL;
     size_t len = 0;
     int len_line = 0;
     int result = SUCCESS;
 
-    if (!script_file)
-        return (ERROR_FILE_OPEN);
-    while (getline(&line, &len, script_file) != -1) {
+    while (result == SUCCESS && getline(&line, &len, script_file) != -1) {
         len_line = my_strlen(line);
         if (len_line > 0 && line[len_line - 1] == '\n')
             line[len_line - 1] = '\0';
-        if (add_script_data(datas, line)) {
+        if (add_script_data(datas, line))
             result = ERROR_PARSE_DATA;
-            break;
-        }
     }
     free(line);
+    return result;
+}
+
+int parse_script(const char *script_name, script_data_t **datas)
+{
+    FILE *script_file = fopen(script_name, "r");
+    int result = SUCCESS;
+
+    if (!script_file)
+        return (ERROR_FILE_OPEN);
+    result = read_script(script_file, datas);
     fclose(script_file);
     if (!*datas)
         result = ERROR_PARSE_DATA;

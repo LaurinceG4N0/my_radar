@@ -5,6 +5,7 @@
 ** Utilities for handling numbers
 */
 
+#include <limits.h>
 #include "my_radar.h"
 
 static int my_char_isnum(char c)
@@ -24,7 +25,8 @@ int my_getnbr(char *nb_str, int *error)
     }
     while (nb_str[i]) {
         current_char = nb_str[i];
-        if (!my_char_isnum(current_char)) {
+        if (!my_char_isnum(current_char)
+            || nb > (INT_MAX - (current_char - '0')) / 10) {
             *error = 1;
             return (0);
         }

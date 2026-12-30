@@ -7,10 +7,20 @@
 
 #include "my_radar.h"
 
+static void tower_set_sprite(tower_t *tower)
+{
+    sfVector2f scale;
+
+    scale = (sfVector2f){(tower->radius / 512.0f), (tower->radius / 512.0f)};
+    sfSprite_setPosition(tower->sprite, (sfVector2f){
+        tower->position.x - tower->radius / 2.0f,
+        tower->position.y - tower->radius / 2.0f});
+    sfSprite_setScale(tower->sprite, scale);
+}
+
 tower_t *create_tower(script_row_t *row)
 {
     tower_t *tower = malloc(sizeof(tower_t));
-    sfVector2f scale;
 
     if (!tower)
         return NULL;
@@ -24,11 +34,7 @@ tower_t *create_tower(script_row_t *row)
     tower->position = (sfVector2f){(float)row->numbers[0],
         (float)row->numbers[1]};
     tower->radius = row->numbers[2];
-    scale = (sfVector2f){(tower->radius / 512.0f), (tower->radius / 512.0f)};
-    sfSprite_setPosition(tower->sprite, (sfVector2f){
-        tower->position.x - tower->radius / 2.0f,
-        tower->position.y - tower->radius / 2.0f});
-    sfSprite_setScale(tower->sprite, scale);
+    tower_set_sprite(tower);
     return tower;
 }
 

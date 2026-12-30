@@ -26,23 +26,28 @@ static void normalize_spaces(char *line)
             line[i] = ' ';
 }
 
-static void parse_numbers(char **line, script_row_t *row, int expected)
+static int read_numbers(char **line, int *numbers, int expected)
 {
     int error = 0;
     int count = 0;
 
-    row->numbers = malloc(sizeof(int) * expected);
-    for (int i = 1; row->numbers && line[i]; ++i) {
+    for (int i = 1; line[i]; ++i) {
         if (!line[i][0])
             continue;
-        if (count == expected) {
-            error = 1;
-            break;
-        }
-        row->numbers[count] = my_getnbr(line[i], &error);
+        if (count == expected)
+            return -1;
+        numbers[count] = my_getnbr(line[i], &error);
         count++;
     }
-    row->count = (error || count != expected) ? -1 : count;
+    return (error || count != expected) ? -1 : count;
+}
+
+static void parse_numbers(char **line, script_row_t *row, int expected)
+{
+    row->numbers = malloc(sizeof(int) * expected);
+    row->count = -1;
+    if (row->numbers)
+        row->count = read_numbers(line, row->numbers, expected);
 }
 
 script_row_t *create_script_row(char *line)
