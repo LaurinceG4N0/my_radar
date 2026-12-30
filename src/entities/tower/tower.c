@@ -9,13 +9,9 @@
 
 static void tower_set_sprite(tower_t *tower)
 {
-    sfVector2f scale;
-
-    scale = (sfVector2f){(tower->radius / 512.0f), (tower->radius / 512.0f)};
     sfSprite_setPosition(tower->sprite, (sfVector2f){
-        tower->position.x - tower->radius / 2.0f,
-        tower->position.y - tower->radius / 2.0f});
-    sfSprite_setScale(tower->sprite, scale);
+        tower->position.x - TOWER_ICON / 2.0f,
+        tower->position.y - TOWER_ICON / 2.0f});
 }
 
 tower_t *create_tower(script_row_t *row)

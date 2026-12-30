@@ -48,24 +48,22 @@ aircraft_t *create_aircraft(script_row_t *infos)
     }
     aircraft_set_data(aircraft, infos);
     aircraft_set_direction(&aircraft);
-    sfSprite_setPosition(aircraft->sprite, aircraft->position);
+    aircraft_place_sprite(aircraft);
     return aircraft;
 }
 
 void aircraft_set_direction(aircraft_t **aircraft)
 {
-    sfVector2u texture_size;
-    sfVector2f origin;
-    float dir_x = (float)((*aircraft)->arrival.x - (*aircraft)->position.x);
-    float dir_y = (float)((*aircraft)->arrival.y - (*aircraft)->position.y);
-    float angle = (atan2f(dir_y, dir_x) * 180.0f) / M_PI;
+    float dir_x = (*aircraft)->arrival.x - (*aircraft)->position.x;
+    float dir_y = (*aircraft)->arrival.y - (*aircraft)->position.y;
+    float angle = atan2f(dir_y, dir_x);
+    float half_w = PLANE_W / 2.0f;
+    float half_h = PLANE_H / 2.0f;
 
     (*aircraft)->direction = (sfVector2f){dir_x, dir_y};
-    texture_size = sfTexture_getSize((*aircraft)->texture);
-    origin.x = texture_size.x / 2.0f;
-    origin.y = texture_size.y / 2.0f;
-    sfSprite_setOrigin((*aircraft)->sprite, origin);
-    sfSprite_rotate((*aircraft)->sprite, angle);
+    (*aircraft)->offset.x = cosf(angle) * half_w - sinf(angle) * half_h;
+    (*aircraft)->offset.y = sinf(angle) * half_w + cosf(angle) * half_h;
+    sfSprite_rotate((*aircraft)->sprite, (angle * 180.0f) / M_PI);
 }
 
 void destroy_aircraft(aircraft_t *aircraft)

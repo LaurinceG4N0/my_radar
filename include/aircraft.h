@@ -8,6 +8,8 @@
 #ifndef AIRCRAFT_H
     #define AIRCRAFT_H
     #include "utils.h"
+    #define PLANE_W 20
+    #define PLANE_H 19
 
 typedef enum {
     TAKEOFF,
@@ -23,6 +25,7 @@ typedef struct aircraft_s {
     sfVector2f position;
     sfVector2f arrival;
     sfVector2f direction;
+    sfVector2f offset;
     sfRectangleShape *rect;
     float speed;
     float delay;
@@ -48,6 +51,7 @@ typedef struct script_data_s script_data_t;
 /* AIRCRAFT_T'S FUNCTIONS */
 aircraft_t *create_aircraft(script_row_t *infos);
 void aircraft_set_direction(aircraft_t **aircraft);
+void aircraft_place_sprite(aircraft_t *aircraft);
 void update_aircraft(aircraft_t *aircraft, float current_time);
 void destroy_aircraft(aircraft_t *aircraft);
 

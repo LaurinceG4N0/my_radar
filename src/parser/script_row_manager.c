@@ -50,6 +50,14 @@ static void parse_numbers(char **line, script_row_t *row, int expected)
         row->count = read_numbers(line, row->numbers, expected);
 }
 
+static void parse_row(char **line, script_row_t **row)
+{
+    if (!my_strcmp(line[0], "A"))
+        parse_aircraft(line, row);
+    if (!my_strcmp(line[0], "T"))
+        parse_tower(line, row);
+}
+
 script_row_t *create_script_row(char *line)
 {
     char **line_splitted = NULL;
@@ -64,10 +72,7 @@ script_row_t *create_script_row(char *line)
     if (!row)
         return NULL;
     line_splitted = split_str(line, ' ');
-    if (!my_strcmp(line_splitted[0], "A"))
-        parse_aircraft(line_splitted, &row);
-    if (!my_strcmp(line_splitted[0], "T"))
-        parse_tower(line_splitted, &row);
+    parse_row(line_splitted, &row);
     free_array_char(line_splitted);
     if (validate_script_row(row)) {
         destroy_script_row(row);

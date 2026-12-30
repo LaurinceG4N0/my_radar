@@ -8,6 +8,7 @@
 #ifndef TOWER_H
     #define TOWER_H
     #include "utils.h"
+    #define TOWER_ICON 32
 
 typedef struct tower_s {
     sfTexture *texture;

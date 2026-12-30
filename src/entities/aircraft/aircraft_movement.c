@@ -7,6 +7,13 @@
 
 #include "my_radar.h"
 
+void aircraft_place_sprite(aircraft_t *aircraft)
+{
+    sfSprite_setPosition(aircraft->sprite, (sfVector2f){
+        aircraft->position.x - aircraft->offset.x,
+        aircraft->position.y - aircraft->offset.y});
+}
+
 static void move_aircraft(aircraft_t *aircraft, float elapsed)
 {
     float d_x = aircraft->arrival.x - aircraft->position.x;
@@ -21,7 +28,7 @@ static void move_aircraft(aircraft_t *aircraft, float elapsed)
         aircraft->position.x += (distance_to_move / distance) * d_x;
         aircraft->position.y += (distance_to_move / distance) * d_y;
     }
-    sfSprite_setPosition(aircraft->sprite, aircraft->position);
+    aircraft_place_sprite(aircraft);
 }
 
 void update_aircraft(aircraft_t *aircraft, float current_time)

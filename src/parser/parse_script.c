@@ -39,6 +39,15 @@ int parse_script(const char *script_name, script_data_t **datas)
     return (result);
 }
 
+static void display_numbers(script_row_t *row)
+{
+    for (int i = 0; i < row->count; i++) {
+        my_printf("%d", row->numbers[i]);
+        if (i < row->count - 1)
+            my_printf(" | ");
+    }
+}
+
 void display_script(script_data_t *datas)
 {
     script_data_t *curr = datas;
@@ -52,11 +61,7 @@ void display_script(script_data_t *datas)
         my_printf("\n[Ligne de Script] Lettre: %c\n", curr->row->letter);
         my_printf("  -> Nombre d'éléments: %d\n", curr->row->count);
         my_printf("  -> Nombres: ");
-        for (int i = 0; i < curr->row->count; i++) {
-            my_printf("%d", curr->row->numbers[i]);
-            if (i < curr->row->count - 1)
-                my_printf(" | ");
-        }
+        display_numbers(curr->row);
         my_printf("\n");
         curr = curr->next;
     }
