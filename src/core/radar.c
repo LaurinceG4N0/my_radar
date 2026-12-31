@@ -16,8 +16,10 @@ static int load_radar(radar_t *radar, script_data_t **script)
     radar->sim = create_simulation(script);
     radar->night = create_night_band();
     radar->hud = create_hud();
+    radar->boom = create_explosion();
     return (!radar->window || !radar->sim || !radar->sprite
-        || !radar->clock || !radar->night || !radar->hud);
+        || !radar->clock || !radar->night || !radar->hud
+        || !radar->boom);
 }
 
 radar_t *create_radar(script_data_t **script)
@@ -86,5 +88,6 @@ void destroy_radar(radar_t *radar)
         destroy_simulation(radar->sim);
     destroy_night_band(radar->night);
     destroy_hud(radar->hud);
+    destroy_explosion(radar->boom);
     free(radar);
 }

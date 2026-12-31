@@ -31,13 +31,16 @@ simulation_t *create_simulation(script_data_t **script)
 
 static void handle_movement(simulation_t *sim, aircraft_node_t *node)
 {
-    if (node->curr->state == ARRIVED) {
-        sim->landed++;
-    } else if (node->curr->state == FLYING)
+    if (node->curr->state != FLYING)
+        return;
+    if (check_safe_zone(node->curr, sim->tower_list))
+        grid_remove(sim->grid, node);
+    else
         grid_move(sim->grid, node);
 }
 
-static void cleanup_destroyed(simulation_t *sim, aircraft_node_t *node)
+static void cleanup_destroyed(simulation_t *sim, aircraft_node_t *node,
+    float time)
 {
     if (node->curr->state == ARRIVED) {
         sim->landed++;
@@ -45,11 +48,14 @@ static void cleanup_destroyed(simulation_t *sim, aircraft_node_t *node)
         aircraft_list_remove(sim->aircraft_list, node);
         return;
     }
-    if (node->curr->state == DESTROYED) {
+    if (node->curr->state != DESTROYED)
+        return;
+    if (node->cell >= 0) {
         sim->crashed++;
         grid_remove(sim->grid, node);
-        aircraft_list_remove(sim->aircraft_list, node);
     }
+    if (time - node->curr->delta_time >= BOOM_TIME)
+        aircraft_list_remove(sim->aircraft_list, node);
 }
 
 void update_simulation(simulation_t *sim, float current_time)
@@ -61,9 +67,9 @@ void update_simulation(simulation_t *sim, float current_time)
         next = curr->next;
         update_aircraft(curr->curr, current_time);
         handle_movement(sim, curr);
-        if (curr->cell >= 0 && !check_safe_zone(curr->curr, sim->tower_list))
+        if (curr->cell >= 0)
             check_around(sim->grid, curr);
-        cleanup_destroyed(sim, curr);
+        cleanup_destroyed(sim, curr, current_time);
     }
 }
 

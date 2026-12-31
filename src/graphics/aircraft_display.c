@@ -9,6 +9,8 @@
 
 void draw_aircraft(radar_t *radar, aircraft_t *aircraft)
 {
+    if (aircraft->state == DESTROYED)
+        draw_explosion(radar, aircraft);
     if (aircraft->state != FLYING)
         return;
     if (radar->sim->show_hitbox) {

@@ -15,6 +15,9 @@
     #define NIGHT_W 700
     #define TWILIGHT_STEPS 24
     #define STEP_W 10
+    #define BOOM_SIZE 64
+    #define BOOM_FRAMES 8
+    #define BOOM_TIME 0.5
 
 typedef struct radar_s radar_t;
 
@@ -28,6 +31,11 @@ typedef struct hud_s {
     sfText *lines[HUD_LINES];
     sfRectangleShape *panel;
 } hud_t;
+
+typedef struct explosion_s {
+    sfTexture *texture;
+    sfRectangleShape *rect;
+} explosion_t;
 
 sfText *create_text(sfFont *font, int size, sfVector2f position);
 
@@ -43,5 +51,9 @@ void draw_tower(radar_t *radar, tower_t *tower);
 void draw_tower_list(radar_t *radar, tower_list_t *list);
 void draw_aircraft(radar_t *radar, aircraft_t *aircraft);
 void draw_aircraft_list(radar_t *radar, aircraft_list_t *list);
+
+explosion_t *create_explosion(void);
+void draw_explosion(radar_t *radar, aircraft_t *aircraft);
+void destroy_explosion(explosion_t *boom);
 
 #endif

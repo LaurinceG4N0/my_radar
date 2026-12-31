@@ -22,6 +22,7 @@ typedef struct radar_s {
     simulation_t *sim;
     night_band_t *night;
     hud_t *hud;
+    explosion_t *boom;
 } radar_t;
 
 radar_t *create_radar(script_data_t **script);

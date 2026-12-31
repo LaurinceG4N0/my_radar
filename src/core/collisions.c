@@ -50,11 +50,10 @@ int check_safe_zone(aircraft_t *aircraft, tower_list_t *towers)
 {
     float distance_squared = 0.0f;
     tower_node_t *curr = towers->head;
-    sfVector2f pos;
 
     while (curr != NULL) {
-        pos = sfSprite_getPosition(aircraft->sprite);
-        distance_squared = my_distance_squared(&pos, &(curr->curr->position));
+        distance_squared = my_distance_squared(&aircraft->position,
+            &curr->curr->position);
         if (distance_squared < (curr->curr->radius * curr->curr->radius))
             return (1);
         curr = curr->next;
